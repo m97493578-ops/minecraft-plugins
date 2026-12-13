@@ -1,0 +1,35 @@
+name: Schematicannon
+version: '${project.version}'
+main: com.schematicannon.SchematicannonPlugin
+api-version: '26.3'
+description: Survival Schematicannon - builds schematics block by block from chests.
+authors: [Schematicannon]
+# Needs the WorldEdit API. FastAsyncWorldEdit (or plain WorldEdit) must be installed.
+softdepend: [FastAsyncWorldEdit, WorldEdit]
+
+commands:
+  schematicannon:
+    description: Get a Schematicannon and a Blueprint for a schematic
+    usage: /<command> <schem_filename>
+    aliases: [scannon]
+    permission: schematicannon.give
+  materials:
+    description: List the materials a schematic needs
+    usage: /<command> <schem_filename> [page]
+    permission: schematicannon.use
+  materialbook:
+    description: Get a written book listing the materials a schematic needs
+    usage: /<command> <schem_filename>
+    permission: schematicannon.use
+  missing:
+    description: List what is still missing in the Dispenser you are looking at
+    usage: /<command> <schem_filename> [page]
+    permission: schematicannon.use
+
+permissions:
+  schematicannon.use:
+    description: Use /materials, /materialbook, /missing and fire a Schematicannon with a Blueprint
+    default: true
+  schematicannon.give:
+    description: Use /schematicannon to receive a Schematicannon and Blueprint
+    default: op

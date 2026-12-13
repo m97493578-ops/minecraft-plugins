@@ -1,0 +1,29 @@
+# CreateCraft configuration.
+# Invalid values never crash the plugin: they are clamped or replaced by the
+# default and a warning is written to the console. Apply changes with /cc reload.
+
+conveyor:
+  # Belt speed in blocks per second. Range 0.2 - 20.
+  speed: 2.0
+
+transport:
+  # Minimum gap (blocks) kept between two items on a belt. Range 0.26 - 1.0.
+  # (Item hitboxes are 0.25 wide, so values below 0.26 would overlap.)
+  item-spacing: 0.35
+  # Height (blocks) above the top of the belt block where items travel.
+  # Range 0.0 - 0.3.
+  surface-offset: 0.02
+  # Maximum distance (blocks) one item may travel before it is released onto
+  # the belt as a normal item. Also stops endless loops. Range 16 - 100000.
+  max-distance: 512
+  # How many items a player may place on a single belt block by hand. Range 1 - 8.
+  max-items-per-belt: 3
+  # Ticks between attempts to push a waiting item into a container. Range 1 - 100.
+  inventory-retry-ticks: 8
+
+performance:
+  # Hard cap on simultaneously transported items on the whole server.
+  # Insertion is refused beyond this. Range 1 - 100000.
+  max-tracked-items: 2000
+
+debug: false

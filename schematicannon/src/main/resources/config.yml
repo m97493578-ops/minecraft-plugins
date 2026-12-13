@@ -1,0 +1,25 @@
+# Schematicannon configuration.
+# Invalid values never crash the plugin: they are clamped or replaced by the default
+# and a warning is written to the console. Restart the server (or the plugin) to apply changes.
+
+# Folder that holds the .schem / .schematic files, relative to the server's plugins/ folder.
+schematic-folder: "FastAsyncWorldEdit/schematics"
+
+cannon:
+  # Server ticks between two placed blocks. 4 ticks = 5 blocks per second. Range 1 - 40.
+  ticks-per-block: 4
+  # One Gunpowder is consumed from the Dispenser for every this many blocks placed. Range 1 - 1000.
+  blocks-per-gunpowder: 10
+  # Where the schematic's minimum corner (lowest X, Y, Z) is placed, relative to the Dispenser.
+  # Defaults: 3 blocks East (+X), same height, 3 blocks North (-Z). Range -128 - 128.
+  offset-x: 3
+  offset-y: 0
+  offset-z: -3
+  # How many cannons may be firing at the same time on the whole server. Range 1 - 1000.
+  max-active-cannons: 10
+  # Already-correct blocks are skipped without delay; this caps how many are skipped
+  # in a single tick so a huge finished build never lags the server. Range 100 - 100000.
+  max-skip-per-tick: 2000
+
+# Refuse schematics whose bounding box has more than this many blocks (protects RAM). Range 1000 - 50000000.
+max-schematic-volume: 4000000

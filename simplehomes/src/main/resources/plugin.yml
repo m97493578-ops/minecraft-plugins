@@ -1,0 +1,19 @@
+name: SimpleHomes
+version: '${project.version}'
+main: com.simplehomes.SimpleHomesPlugin
+api-version: '26.3'
+description: Set homes and teleport to them with /home.
+
+commands:
+  home:
+    description: Set, list, delete and teleport to your homes
+    usage: /<command> [set|delete|list] [name]
+    aliases: [homes]
+
+permissions:
+  simplehomes.use:
+    description: Use /home, /home set, /home list and /home delete
+    default: true
+  simplehomes.unlimited:
+    description: Ignore the max-homes limit
+    default: op

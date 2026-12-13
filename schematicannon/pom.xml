@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.mcplugins</groupId>
+    <artifactId>mc-plugins</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <groupId>com.schematicannon</groupId>
+  <artifactId>Schematicannon</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>Schematicannon</name>
+  <description>Survival Schematicannon for Paper, reading schematics through the FAWE/WorldEdit API</description>
+
+  <properties>
+    <!-- FAWE ships the com.sk89q.worldedit API. Compile against 2.16.2 (Maven Central); the server runs 2.16.3. -->
+    <fawe.version>2.16.2</fawe.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.papermc.paper</groupId>
+      <artifactId>paper-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.fastasyncworldedit</groupId>
+      <artifactId>FastAsyncWorldEdit-Core</artifactId>
+      <version>${fawe.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+    </dependency>
+  </dependencies>
+</project>

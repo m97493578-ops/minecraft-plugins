@@ -1,0 +1,5 @@
+# SimpleHomes configuration. Invalid values are replaced by the default with a warning.
+
+# How many homes each player may have (players with simplehomes.unlimited ignore this).
+# Range 1 - 100.
+max-homes: 3

@@ -1,0 +1,26 @@
+name: CreateCraft
+version: '${project.version}'
+main: com.createcraft.CreateCraftPlugin
+api-version: '26.3'
+description: Vanilla-compatible, Create-inspired industrial machinery.
+authors: [CreateCraft]
+
+commands:
+  cc:
+    description: CreateCraft main command
+    usage: /<command> help
+    aliases: [createcraft]
+
+permissions:
+  createcraft.admin:
+    description: Full access to CreateCraft commands
+    default: op
+    children:
+      createcraft.give: true
+      createcraft.reload: true
+  createcraft.give:
+    description: Allows /cc give
+    default: op
+  createcraft.reload:
+    description: Allows /cc reload
+    default: op
