@@ -1,10 +1,10 @@
-# CreateCraft 0.1.0
+# CreateCraft 0.0.3
 
 A server-side, **vanilla-compatible** industrial machinery plugin for Paper, inspired by the Create mod.
 Players need no mods and no resource pack. Everything uses vanilla blocks and vanilla item entities.
 
 * Java 25, Paper 26.3 (API `26.3.build.258-stable`), Apache Maven
-* Build (from the repo root): `mvn -B clean package -pl createcraft -am` -> `createcraft/target/CreateCraft-0.1.0.jar`
+* Build (from the repo root): `mvn -B clean package -pl createcraft -am` -> `createcraft/target/CreateCraft-0.0.3.jar`
 * Windows: run `build.cmd` in the repo root (builds every plugin)
 
 > **Status:** this is a full rewrite. It has **not been compiled against the Paper API or run on a server yet.**
@@ -15,7 +15,7 @@ Players need no mods and no resource pack. Everything uses vanilla blocks and va
 | Command | Permission |
 |---|---|
 | `/cc`, `/cc help`, `/cc version` | none |
-| `/cc give <belt\|wrench> [player] [amount]` | `createcraft.give` |
+| `/cc give <belt\|wrench\|alloy\|funnel> [player] [amount]` | `createcraft.give` |
 | `/cc reload` | `createcraft.reload` |
 
 `createcraft.admin` grants both. All three default to ops. Tab completion is permission-aware, and the console can use `give` when it names a player.
@@ -24,8 +24,29 @@ Players need no mods and no resource pack. Everything uses vanilla blocks and va
 
 * **Belt** (gray concrete placeholder): place it; it faces the way you face. A belt feeds the block in front of it, so a line of belts pointing the same way, or turning, connects automatically.
 * **Insert an item:** hold any item and right-click a belt. Exactly one item is placed on it; survival consumes one, creative consumes none. An empty hand does nothing. Sneaking (or holding a belt) keeps normal vanilla block placement so you can build against belts.
+* **Drop an item:** drop it (Q, or Ctrl+Q for a whole stack) so that it lands on a belt, and the belt picks it up and carries it. A caught item can no longer be picked up by hand; take it back from the end of the belt (chest) or by breaking the belt. Turn this off with `transport.catch-drops: false`.
+* **Funnel:** a hopper that always points down. Put it under a smelter (furnace), chest or any container, and a belt below it with **one block of air in between** (up to `funnel.max-drop` blocks). Vanilla pulls the items into the funnel; every `funnel.interval-ticks` ticks the funnel drops one item, it falls onto the belt, and the belt carries it. Powering the funnel with redstone switches it off. The funnel never drops onto a full belt.
 * **Wrench** (blaze rod): right-click rotates the belt clockwise. Sneak + right-click toggles manual mode. The wrench never inserts, places or breaks anything. Manual mode is only stored and displayed. It is reserved for future junctions and does nothing else yet.
 * **Chest output:** a belt whose front block is a chest, barrel, shulker box, hopper, dispenser or dropper delivers into it. If it is full or only partly fits, the leftover stays on the belt and retries. Nothing is deleted.
+
+## Crafting
+
+Belts and wrenches are crafted from **Andesite Alloy**, which is crafted from andesite and iron nuggets.
+Recipes show up in the recipe book. Set `recipes.enabled: false` in `config.yml` to turn them off (then use `/cc give`).
+
+| Item | Recipe (crafting table) |
+|---|---|
+| **Andesite Alloy** x4 (`recipes.andesite-alloy-amount`) | 2x2: `andesite, iron nugget / iron nugget, andesite` (the mirrored layout works too) |
+| **Conveyor Belt** x6 (`recipes.belt-amount`) | 3 Andesite Alloy in a row |
+| **Wrench** | Andesite Alloy in the top two slots, then a stick below the right one and another below that |
+| **Funnel** | 5 Andesite Alloy in a hopper shape: `A _ A / A _ A / _ A _` |
+
+Early game is cheap on purpose: one craft of 2 andesite and 2 iron nuggets gives 4 alloy, and 3 alloy make 6 belts, so a
+starter belt line costs only a couple of andesite and a few nuggets (one iron ingot makes 9 nuggets).
+If you already have a `config.yml` from an older version, edit the two values under `recipes:` (or delete the file to regenerate it).
+
+The belt and wrench recipes only accept the real Andesite Alloy item, not a look-alike. Andesite Alloy is a flint with a hidden
+tag, and any vanilla recipe that contains a CreateCraft item is blocked.
 
 ## How the transport works
 

@@ -20,10 +20,28 @@ transport:
   max-items-per-belt: 3
   # Ticks between attempts to push a waiting item into a container. Range 1 - 100.
   inventory-retry-ticks: 8
+  # Let players drop an item (Q) onto a belt and have the belt carry it. Applied on /cc reload.
+  catch-drops: true
 
 performance:
   # Hard cap on simultaneously transported items on the whole server.
   # Insertion is refused beyond this. Range 1 - 100000.
   max-tracked-items: 2000
+
+funnel:
+  # Ticks between items a funnel drops onto a belt (8 = 2.5 items per second). Range 1 - 100. Applied on /cc reload.
+  interval-ticks: 8
+  # How many blocks below a funnel the belt may be (at least 1 block of air in between is needed). Range 2 - 8.
+  max-drop: 4
+
+recipes:
+  # Crafting recipes for Andesite Alloy, the belt and the wrench.
+  # Set to false to disable them (use /cc give instead). Applied on /cc reload.
+  enabled: true
+  # How many Andesite Alloy one craft of (2 andesite + 2 iron nuggets) produces. Range 1 - 16.
+  # 4 means each alloy costs half an andesite and half an iron nugget.
+  andesite-alloy-amount: 4
+  # How many belts one craft of (3 Andesite Alloy in a row) produces. Range 1 - 64.
+  belt-amount: 6
 
 debug: false

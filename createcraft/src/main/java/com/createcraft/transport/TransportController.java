@@ -187,6 +187,27 @@ public final class TransportController {
         track(item, belt);
     }
 
+    /**
+     * Takes over an item entity that came to rest on a belt (a player dropped it there).
+     * Returns false, leaving the item a normal vanilla item, when it is already tracked or a limit is reached.
+     */
+    public boolean adopt(Item item, Conveyor belt) {
+        if (!item.isValid() || items.containsKey(item.getUniqueId())) {
+            return false;
+        }
+        CCConfig cfg = plugin.cfg();
+        if (items.size() >= cfg.maxTrackedItems()) {
+            return false;
+        }
+        List<TransportedItem> list = onBelt.get(belt.key());
+        if (list != null && list.size() >= cfg.maxItemsPerBelt()) {
+            return false;
+        }
+        prepare(item);
+        track(item, belt);
+        return true;
+    }
+
     /** One-time scan used at startup only, to clean up or re-adopt marked items. */
     public void adoptAllLoaded() {
         for (World world : plugin.getServer().getWorlds()) {

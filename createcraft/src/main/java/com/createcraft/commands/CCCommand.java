@@ -49,7 +49,7 @@ public final class CCCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(Msg.info("CreateCraft commands:"));
         sender.sendMessage(Msg.plain("  /" + label + " help", NamedTextColor.YELLOW)
                 .append(Msg.plain(" - show this list", NamedTextColor.GRAY)));
-        sender.sendMessage(Msg.plain("  /" + label + " give <belt|wrench> [player] [amount]", NamedTextColor.YELLOW)
+        sender.sendMessage(Msg.plain("  /" + label + " give <belt|wrench|alloy|funnel> [player] [amount]", NamedTextColor.YELLOW)
                 .append(Msg.plain(" - give items (createcraft.give)", NamedTextColor.GRAY)));
         sender.sendMessage(Msg.plain("  /" + label + " reload", NamedTextColor.YELLOW)
                 .append(Msg.plain(" - reload config.yml (createcraft.reload)", NamedTextColor.GRAY)));
@@ -63,12 +63,12 @@ public final class CCCommand implements CommandExecutor, TabCompleter {
             return;
         }
         if (args.length < 2) {
-            sender.sendMessage(Msg.err("Usage: /" + label + " give <belt|wrench> [player] [amount]"));
+            sender.sendMessage(Msg.err("Usage: /" + label + " give <belt|wrench|alloy|funnel> [player] [amount]"));
             return;
         }
         CCItems.Type type = CCItems.Type.parse(args[1]);
         if (type == null) {
-            sender.sendMessage(Msg.err("Unknown item '" + args[1] + "'. Choose belt or wrench."));
+            sender.sendMessage(Msg.err("Unknown item '" + args[1] + "'. Choose belt, wrench, alloy or funnel."));
             return;
         }
         Player target;
@@ -129,7 +129,7 @@ public final class CCCommand implements CommandExecutor, TabCompleter {
             }
         } else if (args[0].equalsIgnoreCase("give") && sender.hasPermission("createcraft.give")) {
             if (args.length == 2) {
-                add(out, args[1], "belt", "wrench");
+                add(out, args[1], "belt", "wrench", "alloy", "funnel");
             } else if (args.length == 3) {
                 for (Player p : Bukkit.getOnlinePlayers()) {
                     add(out, args[2], p.getName());

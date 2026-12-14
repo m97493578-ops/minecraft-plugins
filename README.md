@@ -4,7 +4,7 @@ Server-side plugins for **Paper 26.3** (Java 25, Maven), built together from one
 
 | Plugin | Folder | Version | What it does | Status |
 |---|---|---|---|---|
-| **CreateCraft** | [`createcraft/`](createcraft) | 0.1.0 | Create-inspired machinery for vanilla players: conveyor belts, wrench, chest output | Verified on a real Paper 26.3 server (43/43 checklist items) |
+| **CreateCraft** | [`createcraft/`](createcraft) | 0.0.3 | Create-inspired machinery for vanilla players: Andesite Alloy, conveyor belts, funnels, wrench, chest output | Verified on a real Paper 26.3 server (43/43 checklist items) |
 | **SimpleHomes** | [`simplehomes/`](simplehomes) | 0.1.0 | `/home set [name]`, `/home [name]`, delete and list | Syntax-checked only, not yet compiled or run |
 | **Schematicannon** | [`schematicannon/`](schematicannon) | 1.0.0 | Survival Schematicannon that builds FAWE schematics from chests | Syntax-checked only, not yet compiled or run. Needs FastAsyncWorldEdit |
 
@@ -22,7 +22,7 @@ Windows: run `build.cmd`.
 Jars land in each module's `target/` folder:
 
 ```
-createcraft/target/CreateCraft-0.1.0.jar
+createcraft/target/CreateCraft-0.0.3.jar
 simplehomes/target/SimpleHomes-0.1.0.jar
 schematicannon/target/Schematicannon-1.0.0.jar
 ```

@@ -13,7 +13,13 @@ public record CCConfig(
         int maxItemsPerBelt,
         int inventoryRetryTicks,
         int maxTrackedItems,
-        boolean debug) {
+        boolean debug,
+        boolean recipesEnabled,
+        int alloyAmount,
+        int beltAmount,
+        boolean catchDrops,
+        int funnelIntervalTicks,
+        int funnelMaxDrop) {
 
     public double speedPerTick() {
         return speedBlocksPerSecond / 20.0;
@@ -28,7 +34,13 @@ public record CCConfig(
                 (int) num(c, log, "transport.max-items-per-belt", 3, 1, 8),
                 (int) num(c, log, "transport.inventory-retry-ticks", 8, 1, 100),
                 (int) num(c, log, "performance.max-tracked-items", 2000, 1, 100_000),
-                c.getBoolean("debug", false));
+                c.getBoolean("debug", false),
+                c.getBoolean("recipes.enabled", true),
+                (int) num(c, log, "recipes.andesite-alloy-amount", 4, 1, 16),
+                (int) num(c, log, "recipes.belt-amount", 6, 1, 64),
+                c.getBoolean("transport.catch-drops", true),
+                (int) num(c, log, "funnel.interval-ticks", 8, 1, 100),
+                (int) num(c, log, "funnel.max-drop", 4, 2, 8));
     }
 
     private static double num(FileConfiguration c, Logger log, String path, double def, double min, double max) {

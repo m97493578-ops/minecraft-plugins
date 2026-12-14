@@ -17,7 +17,7 @@ import java.util.List;
 public final class CCItems {
 
     public enum Type {
-        BELT, WRENCH;
+        BELT, WRENCH, ALLOY, FUNNEL;
 
         public static Type parse(String s) {
             for (Type t : values()) {
@@ -36,20 +36,43 @@ public final class CCItems {
     }
 
     public ItemStack create(Type type, int amount) {
-        Material material = type == Type.BELT ? Conveyor.BLOCK_MATERIAL : Material.BLAZE_ROD;
+        Material material = switch (type) {
+            case BELT -> Conveyor.BLOCK_MATERIAL;
+            case WRENCH -> Material.BLAZE_ROD;
+            // Flint has no smelting recipe and no use that matters here; vanilla crafting is blocked by RecipeListener.
+            case ALLOY -> Material.FLINT;
+            // A funnel is a vanilla hopper: vanilla pulls items from a furnace or chest above it.
+            case FUNNEL -> Material.HOPPER;
+        };
         ItemStack stack = new ItemStack(material, amount);
         ItemMeta meta = stack.getItemMeta();
-        if (type == Type.BELT) {
-            meta.displayName(name("Conveyor Belt", NamedTextColor.GOLD));
-            meta.lore(List.of(
-                    name("Place it, then right-click it", NamedTextColor.GRAY),
-                    name("while holding an item to put the item on the belt.", NamedTextColor.GRAY)));
-        } else {
-            meta.displayName(name("Wrench", NamedTextColor.AQUA));
-            meta.lore(List.of(
-                    name("Right-click a belt: rotate it.", NamedTextColor.GRAY),
-                    name("Sneak + right-click: toggle manual mode.", NamedTextColor.GRAY)));
-            meta.setMaxStackSize(1);
+        switch (type) {
+            case BELT -> {
+                meta.displayName(name("Conveyor Belt", NamedTextColor.GOLD));
+                meta.lore(List.of(
+                        name("Place it, then right-click it", NamedTextColor.GRAY),
+                        name("while holding an item to put the item on the belt.", NamedTextColor.GRAY)));
+            }
+            case WRENCH -> {
+                meta.displayName(name("Wrench", NamedTextColor.AQUA));
+                meta.lore(List.of(
+                        name("Right-click a belt: rotate it.", NamedTextColor.GRAY),
+                        name("Sneak + right-click: toggle manual mode.", NamedTextColor.GRAY)));
+                meta.setMaxStackSize(1);
+            }
+            case FUNNEL -> {
+                meta.displayName(name("Funnel", NamedTextColor.GOLD));
+                meta.lore(List.of(
+                        name("Place it under a smelter or chest.", NamedTextColor.GRAY),
+                        name("It drops items onto a belt below it", NamedTextColor.GRAY),
+                        name("(leave one block of air in between).", NamedTextColor.GRAY)));
+            }
+            case ALLOY -> {
+                meta.displayName(name("Andesite Alloy", NamedTextColor.GREEN));
+                meta.lore(List.of(
+                        name("Crafting ingredient for CreateCraft items.", NamedTextColor.GRAY),
+                        name("Made from andesite and iron nuggets.", NamedTextColor.GRAY)));
+            }
         }
         meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, type.name());
         stack.setItemMeta(meta);
@@ -71,6 +94,14 @@ public final class CCItems {
 
     public boolean isWrench(ItemStack stack) {
         return typeOf(stack) == Type.WRENCH;
+    }
+
+    public boolean isFunnel(ItemStack stack) {
+        return typeOf(stack) == Type.FUNNEL;
+    }
+
+    public boolean isAlloy(ItemStack stack) {
+        return typeOf(stack) == Type.ALLOY;
     }
 
     private static Component name(String text, NamedTextColor color) {
