@@ -9,12 +9,13 @@
   <version>1.0.0</version>
   <packaging>pom</packaging>
   <name>Minecraft Plugins (mono repo)</name>
-  <description>Paper 26.3 plugins: CreateCraft, SimpleHomes, Schematicannon</description>
+  <description>Paper 26.3 plugins: CreateCraft, SimpleHomes, Schematicannon, Nuke</description>
 
   <modules>
     <module>createcraft</module>
     <module>simplehomes</module>
     <module>schematicannon</module>
+    <module>nuke</module>
   </modules>
 
   <properties>

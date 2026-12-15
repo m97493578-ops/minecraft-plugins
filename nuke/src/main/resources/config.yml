@@ -1,0 +1,35 @@
+# Nuke configuration.
+# Invalid values never crash the plugin: they are clamped or replaced by the default
+# and a warning is written to the console. Apply changes with /nuke reload.
+
+# Seconds between lighting a Nuke and the blast. Range 1 - 120.
+fuse-seconds: 10
+
+# Blast radius in blocks. Range 5 - 100. Big values remove millions of blocks, so keep
+# blocks-per-tick sensible.
+radius: 30
+
+# How many block positions the blast handles per tick. The crater grows outward from the
+# centre as a fireball, one ring per few ticks. Lower = smoother server, slower crater.
+# Higher = faster crater, bigger lag spike. Range 100 - 100000.
+blocks-per-tick: 6000
+
+# Set to false for a harmless prank: sound, particles and entity damage, but no crater.
+break-blocks: true
+
+# Hurt and knock back living things inside 1.5x the radius (damage fades with distance).
+damage-entities: true
+# Damage at the centre. Range 1 - 1000.
+max-damage: 100
+
+# Players within this many blocks get the title, countdown and warning sounds. Range 16 - 5000.
+warn-radius: 300
+
+# How many Nukes may be counting down or exploding at the same time. Range 1 - 10.
+max-active-nukes: 2
+
+recipes:
+  # The 19-step crafting chain. Set to false to disable it (use /nuke give instead).
+  enabled: true
+
+debug: false

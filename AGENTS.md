@@ -13,6 +13,7 @@ it pins the Paper API (`paper.version`), the compiler release, JUnit, and the sh
 | `createcraft/` | CreateCraft 0.0.3 | `com.createcraft` | Conveyor belts, wrench, chest output. **Verified on a real server** |
 | `simplehomes/` | SimpleHomes 0.1.0 | `com.simplehomes` | `/home set [name]`, `/home [name]`. Not yet compiled or run |
 | `schematicannon/` | Schematicannon 1.0.0 | `com.schematicannon` | Needs FastAsyncWorldEdit. Not yet compiled or run |
+| `nuke/` | Nuke 0.1.0 | `com.nuke` | 19-step crafting chain, countdown, staged blast. Not yet compiled or run |
 
 ## Commands
 
@@ -73,6 +74,15 @@ The Paper API for 26.3 is new. If a signature does not match, check the Javadocs
 - `CannonManager`: one `BukkitRunnable` per firing cannon, one block per run, bottom to top. Gunpowder comes only from the Dispenser; building blocks from the Dispenser and the containers below, N, S, E, W (`Supply`). Pauses with an action-bar warning when out of Gunpowder or a material.
 - Never build over the cannon or its supply containers. Cancel `BlockDispenseEvent` for cannons that have a job.
 - Not saved across restarts. Block entity data (chests, signs) is not copied.
+
+## Nuke (`nuke/`)
+
+- `recipes/Steps` is the single source of truth for the 19-step chain (pure Java, unit tested): each step lists a grid and a legend of vanilla material names or `@id` references to EARLIER steps. `RecipeManager` turns it into shaped recipes with `RecipeChoice.ExactChoice` for chain items; `NukeItems` tags every item with its step id in the PDC. Keep every intermediate used by a later step (`StepsTest` checks it).
+- `CraftGuardListener` blocks any vanilla recipe containing a chain item (they sit on vanilla base items like brick and TNT).
+- A Nuke is a TNT block placed from the Nuke item, registered in the chunk PDC (`NukeRegistry`). `TNTPrimeEvent` is the single ignition hook: it is cancelled for Nukes and `NukeManager.arm` starts the countdown instead (primed TNT entity tagged in its PDC, one `BukkitRunnable` per countdown, vanilla fuse only as a backup).
+- The blast (`BlastTask`) removes a pre-computed sphere (`Shells`, ring by ring from the centre) at most `blocks-per-tick` positions per tick, with `setType(AIR, false)`, skipping unloaded chunks and unbreakable blocks. Never force-load chunks. Geometry is computed off-thread at arm time.
+- Destructive by design: placing and lighting need `nuke.use` (op by default). There is no protection-plugin integration. Keep `max-active-nukes` low.
+- Particle names (`EXPLOSION_EMITTER`, `CLOUD`) are the most likely compile fix after a Paper update.
 
 ## Git
 

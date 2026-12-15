@@ -1,0 +1,26 @@
+name: Nuke
+version: '${project.version}'
+main: com.nuke.NukePlugin
+api-version: '26.3'
+description: A craftable nuke with a 19-step crafting chain.
+authors: [Nuke]
+
+commands:
+  nuke:
+    description: Nuke commands
+    usage: /<command> help
+    aliases: [nukecraft]
+
+permissions:
+  nuke.use:
+    description: Place and light a Nuke
+    default: op
+  nuke.give:
+    description: Use /nuke give
+    default: op
+  nuke.reload:
+    description: Use /nuke reload
+    default: op
+  nuke.recipe:
+    description: Use /nuke recipe
+    default: true

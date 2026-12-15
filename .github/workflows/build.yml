@@ -25,4 +25,5 @@ jobs:
             createcraft/target/CreateCraft-*.jar
             simplehomes/target/SimpleHomes-*.jar
             schematicannon/target/Schematicannon-*.jar
+            nuke/target/Nuke-*.jar
           if-no-files-found: error

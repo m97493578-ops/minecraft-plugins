@@ -19,5 +19,5 @@ if errorlevel 1 (
 )
 echo.
 echo [OK] Built these plugin jars (copy the ones you want into your server's plugins folder):
-dir /b /s createcraft\target\CreateCraft-*.jar simplehomes\target\SimpleHomes-*.jar schematicannon\target\Schematicannon-*.jar
+dir /b /s createcraft\target\CreateCraft-*.jar simplehomes\target\SimpleHomes-*.jar schematicannon\target\Schematicannon-*.jar nuke\target\Nuke-*.jar
 endlocal
